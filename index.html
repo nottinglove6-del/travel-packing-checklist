@@ -59,9 +59,9 @@ const starterItems = [{"id": "i1", "name": "護照", "category": "證照", "done
 const categoryIcons = {"證照":"🛂","清潔用品":"🫧","妝髮":"💄","衣物":"👕","雜物":"🧳","餐具":"🥢","3C":"📱","藥物":"🩹"};
 const defaultIcons = {"證照":"🎒","清潔用品":"🧴","妝髮":"💄","衣物":"👕","雜物":"🧳","餐具":"🥢","3C":"📱","藥物":"💊"};
 const STORE_KEY="little-travel-checklist-v1";
-let items=loadItems(), filter="全部", editingId=null, pendingDeleteId=null, toastTimer;
-const TRIP_KEY="little-travel-trip-title-v1";
 let storageAvailable=false;
+const TRIP_KEY="little-travel-trip-title-v1";
+let items=loadItems(), filter="全部", editingId=null, pendingDeleteId=null, toastTimer;
 function loadItems(){
  try{const probe="__travel_check_probe__";localStorage.setItem(probe,"1");localStorage.removeItem(probe);storageAvailable=true;const v=localStorage.getItem(STORE_KEY);const loaded=v?JSON.parse(v):starterItems.map(x=>({...x}));return loaded.map(x=>({...x,important:!!x.important,notApplicable:!!x.notApplicable}));}
  catch(e){storageAvailable=false;return starterItems.map(x=>({...x}));}
